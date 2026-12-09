@@ -74,7 +74,7 @@ npm servers are invoked as `npx -y <package>@latest`. NuGet servers are invoked 
 }
 ```
 
-The wrapper key differs by editor: `servers` for VS Code and Code Studio, `mcpServers` for Cursor,
+The wrapper key differs by editor: `servers` for VS Code, `mcpServers` for BoldCreate and Cursor,
 Claude Code, Windsurf, Cline and Gemini CLI. Codex uses TOML. JetBrains is configured through the AI
 Assistant UI and needs `npx.cmd` on Windows. Per-editor files:
 https://ai.syncfusion.com/mcp/llms.txt

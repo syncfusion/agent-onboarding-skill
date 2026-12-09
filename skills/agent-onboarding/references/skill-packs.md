@@ -30,27 +30,25 @@ npx skills add https://github.com/syncfusion/<repository>     # equivalent to th
 `owner/repo` shorthand is valid. The installer is the `skills` CLI; `--list` shows a pack's contents
 without installing, and `-g` installs globally.
 
-## All 18 packs
+## All 19 packs
 
 | Platform or SDK | Repository | Skills | Agent index |
 | --- | --- | --- | --- |
 | React | `syncfusion/react-ui-components-skills` | 65 | /react/llms.txt |
 | Angular | `syncfusion/angular-ui-components-skills` | 65 | /angular/llms.txt |
-| JavaScript | `syncfusion/javascript-ui-controls-skills` | 67 | /javascript/llms.txt |
-| Vue | `syncfusion/vue-ui-components-skills` | 49 | /vue/llms.txt |
-| Blazor | `syncfusion/blazor-ui-components-skills` | 69 | /blazor/llms.txt |
-| ASP.NET Core | `syncfusion/aspnetcore-ui-components-skills` | 66 | /aspnet-core/llms.txt |
-| ASP.NET MVC | `syncfusion/aspnetmvc-ui-components-skills` | 38 | /aspnet-mvc/llms.txt |
-| Flutter | `syncfusion/flutter-ui-components-skills` | 14 | /flutter/llms.txt |
-| .NET MAUI | `syncfusion/maui-ui-components-skills` | 81 | /maui/llms.txt |
-| Toolkit for .NET MAUI | `syncfusion/maui-toolkit-ui-components-skills` | 36 | /maui-toolkit/llms.txt |
-| WinForms | `syncfusion/winforms-ui-components-skills` | 113 | /winforms/llms.txt |
-| WPF | `syncfusion/wpf-ui-components-skills` | 96 | /wpf/llms.txt |
-| WinUI | `syncfusion/winui-ui-components-skills` | 39 | /winui/llms.txt |
-| Document SDK | `syncfusion/document-sdk-skills` | 16 | /document-sdk/llms.txt |
-| DOCX Editor SDK | `syncfusion/docx-editor-sdk-skills` | 9 | /docx-editor-sdk/llms.txt |
-| Spreadsheet Editor SDK | `syncfusion/spreadsheet-editor-sdk-skills` | 10 | /spreadsheet-editor-sdk/llms.txt |
-| PDF Viewer SDK | `syncfusion/pdf-viewer-sdk-skills` | 13 | /pdf-viewer-sdk/llms.txt |
+| JavaScript | `syncfusion/javascript-ui-controls-skills` | 53 | /javascript/llms.txt |
+| Vue | `syncfusion/vue-ui-components-skills` | 33 | /vue/llms.txt |
+| Blazor | `syncfusion/blazor-ui-components-skills` | 72 | /blazor/llms.txt |
+| ASP.NET Core | `syncfusion/aspnetcore-ui-components-skills` | 67 | /aspnet-core/llms.txt |
+| ASP.NET MVC | `syncfusion/aspnetmvc-ui-components-skills` | 23 | /aspnet-mvc/llms.txt |
+| Flutter | `syncfusion/flutter-ui-components-skills` | 15 | /flutter/llms.txt |
+| .NET MAUI | `syncfusion/maui-ui-components-skills` | 77 | /maui/llms.txt |
+| Toolkit for .NET MAUI | `syncfusion/maui-toolkit-ui-components-skills` | 35 | /maui-toolkit/llms.txt |
+| WinForms | `syncfusion/winforms-ui-components-skills` | 115 | /winforms/llms.txt |
+| WPF | `syncfusion/wpf-ui-components-skills` | 99 | /wpf/llms.txt |
+| WinUI | `syncfusion/winui-ui-components-skills` | 38 | /winui/llms.txt |
+| Document SDK | `syncfusion/document-sdk-skills` | 12 | /document-sdk/llms.txt |
+| PPTX Editor SDK | `syncfusion/pptx-editor-sdk-skills` | 6 | /pptx-editor-sdk/llms.txt |
 | Xamarin to .NET MAUI | `syncfusion/xamarin-maui-migration-skills` | 4 | /xamarin-to-maui-migration/llms.txt |
 
 Prefix an agent index with `https://ai.syncfusion.com`.
@@ -82,13 +80,13 @@ you would guess — Blazor's grid skill is `syncfusion-blazor-datagrid`, React's
 | Gemini CLI | `.agents/skills/` | `~/.gemini/skills/` |
 | Cline | `.agents/skills/` | `~/.agents/skills/` |
 | Windsurf | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
-| Code Studio | `.codestudio/skills/` | `~/.codestudio/skills/` |
+| BoldCreate | `.codestudio/skills/` | `~/.codestudio/skills/` |
 | Roo Code | `.roo/skills/` | `~/.roo/skills/` |
 | Trae | `.trae/skills/` | `~/.trae/skills/` |
 | OpenCode | `.agents/skills/` | `~/.config/opencode/skills/` |
 
 Most agents share the `.agents/skills/` project directory and differ only in their global path. Only
-Claude Code, Windsurf, Code Studio, Roo and Trae use a vendor-specific project directory.
+Claude Code, Windsurf, BoldCreate, Roo and Trae use a vendor-specific project directory.
 
 There is no verified JetBrains skills directory. JetBrains IDEs are supported as MCP clients. If a
 JetBrains-adjacent agent is in use, the installer supports Junie (`.junie/skills/`) and Firebender
