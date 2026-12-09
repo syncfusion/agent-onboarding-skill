@@ -48,6 +48,7 @@ without installing, and `-g` installs globally.
 | WPF | `syncfusion/wpf-ui-components-skills` | 99 | /wpf/llms.txt |
 | WinUI | `syncfusion/winui-ui-components-skills` | 38 | /winui/llms.txt |
 | Document SDK | `syncfusion/document-sdk-skills` | 12 | /document-sdk/llms.txt |
+| PPTX Editor SDK | `syncfusion/pptx-editor-sdk-skills` | 6 | /pptx-editor-sdk/llms.txt |
 | Xamarin to .NET MAUI | `syncfusion/xamarin-maui-migration-skills` | 4 | /xamarin-to-maui-migration/llms.txt |
 
 Prefix an agent index with `https://ai.syncfusion.com`.
