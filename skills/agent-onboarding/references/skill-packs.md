@@ -34,20 +34,20 @@ without installing, and `-g` installs globally.
 
 | Platform or SDK | Repository | Skills | Agent index |
 | --- | --- | --- | --- |
-| React | `syncfusion/react-ui-components-skills` | 65 | /react/llms.txt |
-| Angular | `syncfusion/angular-ui-components-skills` | 65 | /angular/llms.txt |
-| JavaScript | `syncfusion/javascript-ui-controls-skills` | 53 | /javascript/llms.txt |
-| Vue | `syncfusion/vue-ui-components-skills` | 33 | /vue/llms.txt |
-| Blazor | `syncfusion/blazor-ui-components-skills` | 72 | /blazor/llms.txt |
-| ASP.NET Core | `syncfusion/aspnetcore-ui-components-skills` | 67 | /aspnet-core/llms.txt |
-| ASP.NET MVC | `syncfusion/aspnetmvc-ui-components-skills` | 23 | /aspnet-mvc/llms.txt |
-| Flutter | `syncfusion/flutter-ui-components-skills` | 15 | /flutter/llms.txt |
-| .NET MAUI | `syncfusion/maui-ui-components-skills` | 77 | /maui/llms.txt |
-| Toolkit for .NET MAUI | `syncfusion/maui-toolkit-ui-components-skills` | 35 | /maui-toolkit/llms.txt |
-| WinForms | `syncfusion/winforms-ui-components-skills` | 115 | /winforms/llms.txt |
-| WPF | `syncfusion/wpf-ui-components-skills` | 99 | /wpf/llms.txt |
-| WinUI | `syncfusion/winui-ui-components-skills` | 38 | /winui/llms.txt |
-| Document SDK | `syncfusion/document-sdk-skills` | 12 | /document-sdk/llms.txt |
+| React | `syncfusion/react-ui-components-skills` | 67 | /react/llms.txt |
+| Angular | `syncfusion/angular-ui-components-skills` | 67 | /angular/llms.txt |
+| JavaScript | `syncfusion/javascript-ui-controls-skills` | 69 | /javascript/llms.txt |
+| Vue | `syncfusion/vue-ui-components-skills` | 51 | /vue/llms.txt |
+| Blazor | `syncfusion/blazor-ui-components-skills` | 70 | /blazor/llms.txt |
+| ASP.NET Core | `syncfusion/aspnetcore-ui-components-skills` | 68 | /aspnet-core/llms.txt |
+| ASP.NET MVC | `syncfusion/aspnetmvc-ui-components-skills` | 42 | /aspnet-mvc/llms.txt |
+| Flutter | `syncfusion/flutter-ui-components-skills` | 14 | /flutter/llms.txt |
+| .NET MAUI | `syncfusion/maui-ui-components-skills` | 89 | /maui/llms.txt |
+| Toolkit for .NET MAUI | `syncfusion/maui-toolkit-ui-components-skills` | 36 | /maui-toolkit/llms.txt |
+| WinForms | `syncfusion/winforms-ui-components-skills` | 114 | /winforms/llms.txt |
+| WPF | `syncfusion/wpf-ui-components-skills` | 96 | /wpf/llms.txt |
+| WinUI | `syncfusion/winui-ui-components-skills` | 39 | /winui/llms.txt |
+| Document SDK | `syncfusion/document-sdk-skills` | 16 | /document-sdk/llms.txt |
 | PPTX Editor SDK | `syncfusion/pptx-editor-sdk-skills` | 6 | /pptx-editor-sdk/llms.txt |
 | Xamarin to .NET MAUI | `syncfusion/xamarin-maui-migration-skills` | 4 | /xamarin-to-maui-migration/llms.txt |
 
