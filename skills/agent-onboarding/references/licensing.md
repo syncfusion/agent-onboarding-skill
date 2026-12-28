@@ -12,6 +12,7 @@
 | Product license key | Entitlement to use Syncfusion component libraries and document SDKs in an application | Run Syncfusion libraries without a licensing banner or warning | The user's Syncfusion account, version-specific |
 | MCP API key | Credential for the Syncfusion documentation assistant (MCP servers) | Use a Syncfusion MCP server | https://www.syncfusion.com/account/api-key |
 | Agent skills | Free, public Markdown instructions | Nothing. No license, no key, no account | GitHub, via `npx skills add` |
+| Syncfusion License Doctor | A diagnostic agent skill that helps confirm why a Syncfusion licensing warning is occurring | Diagnose a banner, popup, watermark or licensing build/CI error | `npx skills add https://github.com/syncfusion/license-doctor-skill.git` |
 
 An MCP API key is not a product license and does not grant one. A product license key does not
 authenticate an MCP server. Installing skills grants no product rights whatsoever.
@@ -21,6 +22,28 @@ authenticate an MCP server. Installing skills grants no product rights whatsoeve
 - Reading anything on ai.syncfusion.com.
 - Installing, reading and following Syncfusion agent skills.
 - Reading Syncfusion public documentation and demos.
+
+## When to use the Syncfusion License Doctor
+
+Use `syncfusion-license-doctor` for unexplained Syncfusion banners, popups, watermarks or licensing
+errors in CI or after a package upgrade. Install it with:
+
+```bash
+npx skills add https://github.com/syncfusion/license-doctor-skill.git
+```
+
+The skill captures the exact message, scans the project offline, validates the key with
+Syncfusion's own validator, reports the finding, proposes any fix, and re-tests the original
+symptom. It never prints or commits a key and never suppresses a warning or watermark.
+
+### License Doctor reporting boundary
+
+- A passing key check is valid for the tested version and platform, but does not prove edition
+  coverage or correct registration.
+- Invalid, expired or wrong-version keys are account issues the agent cannot resolve.
+- Capture the exact message and run the key check before stating a confirmed cause or proposing key
+  regeneration or re-registration.
+- Obtain approval before modifying code, configuration or environment settings.
 
 ## What requires a license
 
