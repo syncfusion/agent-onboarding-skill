@@ -17,6 +17,19 @@ copy the name from the table rather than constructing it.
   product code.
 - Installing a skill installs no product packages.
 
+## Licensing diagnostics
+
+For banners, popups, trial watermarks, licensing failures in CI or after upgrades, install the
+standalone License Doctor skill:
+
+```bash
+npx skills add https://github.com/syncfusion/license-doctor-skill.git
+```
+
+This is separate from the platform component packs. It diagnoses key validity, version and edition
+compatibility, registration timing and placement, duplicate packages, service/process mismatches,
+and known licensing messages. It never prints or commits keys and never hides a warning.
+
 ## Commands
 
 ```bash

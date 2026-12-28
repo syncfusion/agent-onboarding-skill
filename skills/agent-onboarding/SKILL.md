@@ -213,6 +213,21 @@ Before proceeding:
 7. Follow the Version Resolution Policy before any package installation.
 8. Continue with implementation.
 
+## Licensing troubleshooting
+
+When the request involves a banner, popup, watermark or licensing error, route it to the
+`syncfusion-license-doctor` skill before proposing any key change:
+
+```bash
+npx skills add https://github.com/syncfusion/license-doctor-skill.git
+```
+
+Read the installed skill completely and follow its capture, scan, key-validation, report, approval
+and re-test procedure. Never generate or print a key, never suppress the warning, and never change
+project key values or claim the project is licensed before the key check runs. If the key is invalid,
+expired or wrong for the installed version or edition, direct the human to their Syncfusion account
+or support and stop.
+
 ## Route first
 
 The fastest correct path is almost always:
