@@ -89,6 +89,29 @@ Failure modes this rule prevents:
 - Peer-dep drift (e.g. `react` mismatch in `@syncfusion/ej2-react-grids`) the agent never sees
   because the manager never ran.
 
+## Hard rule — check for a Syncfusion plugin before installing skills
+
+A Syncfusion agent plugin installs the component skills and the Syncfusion MCP server together. A
+plugin and `npx skills add` must not both supply the same skills: that puts a second copy in the
+project.
+
+Available plugins, one per platform: `syncfusion-react`, `syncfusion-angular`, `syncfusion-vue`,
+`syncfusion-javascript`, `syncfusion-blazor`, `syncfusion-aspnetcore`, `syncfusion-aspnetmvc`,
+`syncfusion-maui`, `syncfusion-wpf`, `syncfusion-winforms`, `syncfusion-winui`, `syncfusion-uwp`,
+`syncfusion-document-sdk`. Source: https://github.com/syncfusion/agent-plugins
+
+Before any `npx skills add` (Setup Mode step 5, Task Mode step 4):
+
+1. Check whether a plugin for the detected platform is installed in the host (its plugin list), or
+   whether its `syncfusion-*` skills are already available to you.
+2. **If yes, skip `npx skills add`.** Use the plugin's skills. Still run the other steps: version gate,
+   inventory, MCP status, licensing and verification. If a skill you need is not in the plugin, say so
+   and ask before installing it.
+3. If the host supports plugins and none is installed, tell the user the plugin exists and ask whether
+   to use it. Do not install a plugin yourself: each host installs plugins its own way.
+4. If the host has no plugin support, or the user declines, use `npx skills add` as described below.
+5. Never use both for the same project. If duplicates already exist, report them and delete nothing.
+
 ## Setup Mode
 
 Triggered when the user asks to:
@@ -113,7 +136,7 @@ output before the next step runs. If the artifact is missing, stop and fix that 
 | 2 | Read the platform index `https://ai.syncfusion.com/<platform-slug>/llms.txt`. | The platform index file path you read. |
 | 3 | Inspect project manifests for existing Syncfusion packages. | A bullet list of `name@version` entries taken verbatim from `package.json` / `*.csproj` / `pubspec.yaml`. |
 | 4 | **Fresh Version Gate — mandatory.** Re-read the project manifest and lockfile. Determine the project's Syncfusion version using the package-manager rule from `references/version-resolution.md`: npm = shared major, NuGet = exact version, pub.dev = exact constraint. Do not invent a version from memory. If Syncfusion is not installed yet, record `no existing packages` and use the latest stable within the platform family. | A one-line statement: `Project Syncfusion version (package-manager rule): <value>` (for npm: `npm shared major=<N>`; for NuGet: `exact=<X.Y.Z>`; for Flutter: `constraint=<^X.Y.Z>`; or `no existing packages`). If a conflict exists, stop and report it. |
-| 5 | **Run** `npx skills add syncfusion/<repo> --skill <detected-component-skill>` for every detected Syncfusion component, control, library, viewer, editor, SDK, or migration task. One component = one `npx skills add` call. Do not bundle. | The exact command(s) executed and the terminal exit status / output snippet. |
+| 5 | **Plugin check first (see the hard rule above); skip this step if a Syncfusion plugin supplies the skills.** Otherwise **run** `npx skills add syncfusion/<repo> --skill <detected-component-skill>` for every detected Syncfusion component, control, library, viewer, editor, SDK, or migration task. One component = one `npx skills add` call. Do not bundle. | The exact command(s) executed and the terminal exit status / output snippet. |
 | 6 | If no Syncfusion packages are present, do not install component skills (this is the only "do not install" rule in Setup Mode). Do not install Syncfusion product packages during setup. **If you add, upgrade, downgrade, or remove a Syncfusion product package later (Task Mode), always invoke the package manager — `npm install`, `pnpm add`, `yarn add`, `dotnet add package`, or `flutter pub add` — and let it update the manifest, lockfile, and dependency tree. Never edit the manifest directly.** | A one-line statement: `Packages detected: <list or "none">` and either the commands from step 5 or the explicit decision not to install. For Task Mode package additions/upgrades, the proof is the exact package-manager command run and its exit status — not a manifest diff. |
 | 7 | Detect MCP availability (read `syncfusion.config.json` `mcp` block and the host editor's MCP config file if present). | The MCP status with the file path you read. |
 | 8 | **Verify the install wrote files.** List the target skills directory and confirm every installed `SKILL.md` is present. | The `ls` / `dir` / `Get-ChildItem` output showing the on-disk `SKILL.md` path(s). If the install failed or no files were written, **stop and report the failure** — do not proceed to step 9. |
@@ -206,7 +229,7 @@ Before proceeding:
    required behavior, not against the word the user typed. State the candidates, required behavior,
    and the evidence (the inventory entry that matches) exactly as the Hard rule requires. Skip this
    step only if the inventory already resolved this request in the same session.
-4. Install missing skills if necessary. One `npx skills add --skill <name>` per detected component.
+4. Install missing skills if necessary, unless a Syncfusion plugin already supplies them (plugin check). One `npx skills add --skill <name>` per detected component.
    Do not install the whole platform pack.
 5. Consult the platform registry for a matching variant and adapt the selected template when one exists.
 6. Read the selected component `SKILL.md` completely, plus only the references the task needs.
